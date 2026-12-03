@@ -1,0 +1,222 @@
+/* Tema Biru-Putih Proporsional (Midnight Navy, Royal Deep Blue, Electric Blue, Skyline Blue, Ice Blue) */
+:root {
+  --ev-midnight: #00041c;
+  --ev-royal: #001b7f;
+  --ev-electric: #0045d5;
+  --ev-skyline: #349dff;
+  --ev-ice: #9dd5fa;
+  --ev-surface: #ffffff;
+  --ev-bg: #f8fbff;
+  --ev-border: #dce8f8;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ev-bg);
+  color: var(--ev-midnight);
+}
+
+.bg-blue-band {
+  background: linear-gradient(135deg, #001b7f 0%, #0045d5 58%, #349dff 100%);
+}
+
+.bg-hero-glow {
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 65%, #ffffff 100%),
+    radial-gradient(circle at 20% 42%, rgba(157, 213, 250, 0.34), transparent 46%),
+    radial-gradient(circle at 80% 40%, rgba(52, 157, 255, 0.2), transparent 46%),
+    #ffffff;
+}
+
+.bg-hero-blue-sky {
+  background: linear-gradient(180deg, #001b7f 0%, #0045d5 52%, #349dff 100%);
+}
+
+/* Halaman Bilik Suara memakai kombinasi biru landing page (Royal -> Electric -> Skyline + Ice Blue) */
+.ev-sky-page {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(157, 213, 250, 0.22), transparent 44%),
+    radial-gradient(circle at 82% 78%, rgba(157, 213, 250, 0.28), transparent 48%),
+    radial-gradient(circle at 50% 96%, rgba(255, 255, 255, 0.22), transparent 52%),
+    linear-gradient(135deg, #001b7f 0%, #0045d5 54%, #349dff 100%);
+  background-attachment: fixed;
+}
+
+.ev-cloud {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(18px);
+  opacity: 0.65;
+  animation: evCloudDrift linear infinite;
+}
+
+@keyframes evCloudDrift {
+  0% {
+    transform: translateX(-15vw);
+  }
+  100% {
+    transform: translateX(125vw);
+  }
+}
+
+.ev-fade-up {
+  opacity: 0;
+  animation: evFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes evFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ev-float {
+  animation: evFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes evFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.ev-tilt {
+  transition: transform 0.22s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.ev-photo {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-tilt:hover .ev-photo {
+  transform: scale(1.07);
+}
+
+.ev-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.ev-tilt:hover .ev-shine {
+  transform: translateX(120%);
+}
+
+.ev-zoom-in {
+  animation: evZoomIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes evZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ev-kenburns {
+  animation: evKenBurns 11s ease-in-out infinite alternate;
+  transform-origin: center top;
+}
+
+@keyframes evKenBurns {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    transform: scale(1.09) translateY(-2%);
+  }
+}
+
+/* Panel ekspansi Visi & Misi di bawah kartu kandidat */
+.ev-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ev-drawer-inner {
+  overflow: hidden;
+}
+
+.ev-reveal-up {
+  animation: evRevealUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes evRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rfid-pulse {
+  animation: rfidPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes rfidPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 69, 213, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(0, 69, 213, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-cloud,
+  .ev-float,
+  .ev-kenburns {
+    animation: none !important;
+  }
+  .ev-fade-up,
+  .ev-zoom-in,
+  .ev-reveal-up {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .ev-drawer {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
